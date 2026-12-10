@@ -2,26 +2,27 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>우보 AI 정책정보센터</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172b42}
-header{background:#12365c;color:white;padding:30px 15px;text-align:center}
-h1{font-size:27px;margin:0 0 15px}
-header p{font-size:17px;line-height:1.7}
-main{max-width:800px;margin:auto;padding:18px}
-input{width:100%;padding:16px;font-size:18px;border:1px solid #bbc9d8;border-radius:10px;margin-bottom:20px}
+body{margin:0;background:#f1f5f9;color:#12365c;font-family:Arial,sans-serif}
+header{background:#12365c;color:white;text-align:center;padding:30px 12px}
+h1{font-size:26px}
+header p{font-size:17px;line-height:1.8}
+main{max-width:800px;margin:auto;padding:16px}
+input{width:100%;padding:16px;border:1px solid #bcc9d8;border-radius:10px;font-size:18px;margin-bottom:18px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{background:white;color:#12365c;border:1px solid #d5dfe9;border-radius:12px;padding:22px 8px;font-size:17px;font-weight:bold;cursor:pointer;line-height:1.6}
-button:hover,button:focus{background:#e0edff}
-.box{background:white;border-radius:12px;padding:20px;margin-top:20px;line-height:1.8;font-size:17px}
-h2{font-size:21px;color:#12365c}
-h3{font-size:18px;color:#12365c}
-a.link{display:block;background:#1764ad;color:white;text-align:center;padding:14px;margin-top:12px;border-radius:8px;text-decoration:none;font-weight:bold}
-.notice{background:#fff5db;padding:15px;border-radius:8px}
-footer{text-align:center;padding:25px 15px;font-size:13px;color:#64748b;line-height:1.8}
+button{width:100%;background:white;color:#12365c;border:1px solid #d5dfe9;border-radius:12px;padding:20px 5px;font-size:16px;font-weight:bold;line-height:1.6;word-break:keep-all;cursor:pointer}
+button:focus{background:#e0edff}
+.box{background:white;border-radius:12px;padding:18px;margin-top:18px;line-height:1.8}
+h2{font-size:21px}
+h3{font-size:18px}
+a.link{display:block;background:#1764ad;color:white;padding:13px;text-align:center;text-decoration:none;border-radius:8px;margin-top:12px;font-weight:bold}
+.notice{background:#fff5db;padding:14px;border-radius:8px}
+details{border-bottom:1px solid #ddd;padding:15px 0}
+summary{font-size:17px;font-weight:bold;cursor:pointer}
+footer{text-align:center;color:#64748b;padding:25px 12px;font-size:13px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -30,129 +31,133 @@ footer{text-align:center;padding:25px 15px;font-size:13px;color:#64748b;line-hei
 <p>놓치고 있는 정부지원금,<br>지금 찾아보세요.</p>
 </header>
 <main>
-<input id="search" placeholder="지원사업 검색" aria-label="지원사업 검색" oninput="searchPolicy()">
+<input id="search" placeholder="지원사업 검색" oninput="searchPolicy()">
 <div class="grid" id="menu"></div>
 <div class="box" id="result">
 <h2>정책정보 안내</h2>
-<p>원하시는 지원사업을 선택하시면 상세 안내를 확인하실 수 있습니다.</p>
+<p>원하시는 지원 분야를 선택하세요.</p>
 </div>
 <div class="box">
 <h2>📢 2027년 정책자금</h2>
 <div class="notice">
-2027년 지원 한도, 금리 및 신청 일정은 해당 사업의 공식 공고를 확인해 주세요.
+2027년 세부 융자계획 확인 대기 중입니다.
+공식 공고 확인 후 업데이트할 예정입니다.
 </div>
-<a class="link" href="https://www.mss.go.kr/">중소벤처기업부</a>
-<a class="link" href="https://ols.semas.or.kr/">소상공인 정책자금</a>
-<a class="link" href="https://www.bizinfo.go.kr/">기업마당 지원사업 공고</a>
+<a class="link" href="https://www.mss.go.kr/">중소벤처기업부 공고 확인</a>
+</div>
+<div class="box">
+<h2>📋 2026년 소상공인 정책자금</h2>
+<p>전체 공급 규모</p>
+<h2>3조 6,820억 원</h2>
+<p>2026년 11월 24일 변경 공고 기준</p>
+<button onclick="showPolicy(0)">세부 정책자금 확인하기</button>
+</div>
+<div class="box">
+<h2>📍 지역별 지원사업</h2>
+<p>전국 17개 시도 지원사업은 기업마당에서 지역별로 확인할 수 있습니다.</p>
+<a class="link" href="https://www.bizinfo.go.kr/">지역별 지원사업 확인</a>
+</div>
+<div class="box">
+<h2>☎ 정부지원 상담전화</h2>
+<p>소상공인 정책자금</p>
+<a class="link" href="tel:15330100">1533-0100 전화하기</a>
+<p>중소기업 통합상담</p>
+<a class="link" href="tel:1357">1357 전화하기</a>
 </div>
 </main>
 <footer>
 🇰🇷 우보 AI 정책정보센터<br>
 민간 정보 서비스 · 정부기관이 아닙니다.<br>
-지원 여부는 공식 기관의 심사에 따라 결정됩니다.<br>
-현재 실시간 공고 자동 연동은 제공하지 않습니다.<br>
-Version 3.0
+정보 확인일: 2026년 12월 10일<br>
+실시간 접수 및 AI 자동 추천 미연동<br>
+Version 4.0
 </footer>
 <script>
-const data=[
-{
-name:"소상공인 정책자금",
-icon:"🏪",
-target:"소상공인 및 개인사업자",
-detail:"일반경영안정자금, 특별경영안정자금, 성장기반자금 등",
-amount:"사업별 공식 공고 확인",
-rate:"자금 종류와 신청 시점에 따라 다름",
-period:"사업별 접수 일정 확인",
-condition:"기존 대출 보유자는 잔액, 지원 횟수, 제한 조건 등을 확인해야 합니다.",
-docs:"사업자등록증, 매출 증빙자료 등 사업별 요구 서류",
-url:"https://ols.semas.or.kr/"
-},
-{
-name:"정부지원금",
-icon:"💰",
-target:"개인, 가구 및 사업자",
-detail:"정부와 지방자치단체의 각종 지원사업",
-amount:"지원사업별 상이",
-period:"사업별 신청 일정 확인",
-docs:"신분증 및 자격 증빙자료 등",
-url:"https://www.gov.kr/"
-},
-{
-name:"장애인기업 지원",
-icon:"♿",
-target:"장애인기업 및 장애인 예비창업자 등",
-detail:"장애인기업지원자금, 창업 지원, 사업화 지원 등",
-amount:"사업별 공식 공고 확인",
-rate:"정책자금 공고에 따라 결정",
-period:"사업별 접수 일정 확인",
-condition:"장애인기업 확인 및 개별 사업의 지원 요건 확인 필요",
-docs:"장애인기업 확인서, 사업자등록증 등 사업별 요구 서류",
-url:"https://www.debc.or.kr/"
-},
-{
-name:"생활복지 지원",
-icon:"🏠",
-target:"저소득층, 장애인 및 복지 지원 대상자",
-detail:"생계급여, 의료급여, 주거급여 및 각종 복지서비스",
-amount:"소득, 재산, 가구 구성 등에 따라 결정",
-period:"제도별 신청 기간 확인",
-docs:"신분증, 소득 및 재산 관련 서류 등",
-url:"https://www.bokjiro.go.kr/"
-},
-{
-name:"창업 지원",
-icon:"🚀",
-target:"예비창업자 및 창업기업",
-detail:"창업 사업화, 교육, 멘토링 및 자금 지원",
-amount:"지원사업별 상이",
-period:"공식 모집 공고 확인",
-docs:"사업계획서 및 자격 증빙자료 등",
-url:"https://www.k-startup.go.kr/"
-},
-{
-name:"중장년·노인 지원",
-icon:"👴",
-target:"중장년층 및 어르신",
-detail:"기초연금, 노인일자리, 중장년 취업 및 복지 지원",
-amount:"사업 및 개인 자격에 따라 결정",
-period:"제도별 신청 일정 확인",
-docs:"신분증 및 사업별 요구 서류",
-url:"https://www.bokjiro.go.kr/"
-}
+const source="https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128098";
+const funds=[
+["일반경영안정자금","업력 제한 없는 일반 소상공인","1조 2,200억 원","6쪽"],
+["장애인기업지원자금","장애인기업","500억 원","15쪽"],
+["신용취약자금","NCB 신용점수 839점 이하 소상공인","7,000억 원","10쪽"],
+["혁신성장촉진자금","수출, 매출 성장, 스마트기술 도입 등 해당 기업","4,800억 원","20쪽"],
+["재도전특별자금","재창업 및 채무조정 성실상환자 등","1,000억 원","13쪽"],
+["긴급경영안정자금","재해 및 일시적 경영애로 소상공인 등","2,700억 원","8쪽"],
+["대환대출","NCB 919점 이하 등 세부 요건 충족 소상공인","3,000억 원","11쪽"],
+["청년고용연계자금","청년 대표 또는 청년 고용 소상공인","3,000억 원","16쪽"],
+["소공인특화자금","제조업 소공인 등","2,000억 원","18쪽"],
+["민간투자연계형 매칭융자","민간 투자 유치 소상공인","360억 원","21쪽"],
+["상생성장지원자금","온라인 플랫폼 연계 지원 대상 소상공인","260억 원","22쪽"]
 ];
-function showMenu(items){
+const data=[
+["🏪 소상공인 정책자금","소상공인 및 개인사업자","경영안정, 성장 및 재도전 융자 지원","https://ols.semas.or.kr/"],
+["💰 정부지원금","개인, 가구 및 사업자","정부와 지방자치단체 지원사업","https://www.gov.kr/"],
+["♿ 장애인기업 지원","장애인기업 및 예비창업자","정책자금, 창업 및 사업화 지원","https://www.debc.or.kr/"],
+["🏠 생활복지 지원","복지 지원 대상 가구","생계급여, 의료급여, 주거급여 등","https://www.bokjiro.go.kr/"],
+["🚀 창업 지원","예비창업자 및 창업기업","사업화, 창업교육 및 자금 지원","https://www.k-startup.go.kr/"],
+["👴 중장년·노인 지원","중장년층 및 어르신","기초연금, 노인일자리 및 복지 지원","https://www.bokjiro.go.kr/"]
+];
+function showMenu(q=""){
 const menu=document.getElementById("menu");
 menu.innerHTML="";
-items.forEach(d=>{
+data.forEach((d,i)=>{
+const extra=i===0?JSON.stringify(funds):"";
+if((d.join(" ")+extra).includes(q)){
 const b=document.createElement("button");
-b.textContent=d.icon+" "+d.name;
-b.onclick=()=>showPolicy(d);
+b.textContent=d[0];
+b.onclick=()=>showPolicy(i,q);
 menu.appendChild(b);
+}
 });
-if(!items.length){
-menu.textContent="검색 결과가 없습니다.";
+if(!menu.children.length)menu.textContent="검색 결과가 없습니다.";
 }
+function fundList(q=""){
+return funds.filter(f=>!q||f.join(" ").includes(q)).map(f=>`
+<details>
+<summary>${f[0]}</summary>
+<h3>지원 대상</h3>
+<p>${f[1]}</p>
+<h3>2026년 전체 공급 규모</h3>
+<p>${f[2]}</p>
+<p>※ 개인별 대출 한도가 아닙니다.</p>
+${f[0]==="대환대출"? "<p>공고상 전환대출 금리: 연 4.5%</p>":""}
+<h3>개인별 대출 한도 및 금리</h3>
+<p>공식 공고 ${f[3]}에서 확인하세요.</p>
+<h3>기존 대출 보유자</h3>
+<p>기존 대출 잔액, 지원 횟수 및 융자 제한 조건을 확인해야 합니다.</p>
+<a class="link" href="${source}">세부 공고 확인</a>
+</details>`).join("");
 }
-function showPolicy(d){
-document.getElementById("result").innerHTML=`
-<h2>${d.icon} ${d.name}</h2>
-<h3>지원 대상</h3><p>${d.target}</p>
-<h3>지원 내용</h3><p>${d.detail}</p>
-<h3>지원 금액 및 한도</h3><p>${d.amount}</p>
-${d.rate?`<h3>금리</h3><p>${d.rate}</p>`:""}
-<h3>신청 기간</h3><p>${d.period}</p>
-${d.condition?`<h3>추가 신청 및 자격 조건</h3><p>${d.condition}</p>`:""}
-<h3>필요 서류</h3><p>${d.docs}</p>
-<h3>신청 방법</h3><p>아래 공식 홈페이지에서 해당 사업의 공고와 신청 절차를 확인하세요.</p>
-<a class="link" href="${d.url}">공식 홈페이지 바로가기</a>
-<p>※ 세부 조건은 최신 공식 공고를 기준으로 확인해야 합니다.</p>`;
-document.getElementById("result").scrollIntoView({behavior:"smooth"});
+function showPolicy(i,q=""){
+const d=data[i];
+let content=`
+<h2>${d[0]}</h2>
+<h3>지원 대상</h3><p>${d[1]}</p>
+<h3>지원 내용</h3><p>${d[2]}</p>`;
+if(i===0||i===2){
+content+=`
+<div class="notice">
+정책자금은 상환해야 하는 대출입니다.
+현재 접수 가능 여부는 공식 사이트에서 확인하세요.
+</div>
+<h3>2026년 세부 정책자금</h3>
+${i===2?fundList("장애인기업지원자금"):fundList(q)||fundList()}
+<a class="link" href="${source}">2026년 공식 변경 공고</a>
+<a class="link" href="https://ols.semas.or.kr/">정책자금 신청 사이트</a>`;
+}else{
+content+=`
+<h3>지원 금액 및 신청 기간</h3>
+<p>사업별 지원 조건과 공식 공고를 확인하세요.</p>
+<h3>필요 서류</h3>
+<p>신분증 및 사업별 자격 증빙서류 등</p>`;
+}
+content+=`<a class="link" href="${d[3]}">공식 홈페이지 바로가기</a>`;
+const result=document.getElementById("result");
+result.innerHTML=content;
+result.scrollIntoView({behavior:"smooth"});
 }
 function searchPolicy(){
-const q=document.getElementById("search").value.trim().toLowerCase();
-showMenu(data.filter(d=>Object.values(d).join(" ").toLowerCase().includes(q)));
+showMenu(document.getElementById("search").value.trim());
 }
-showMenu(data);
+showMenu();
 </script>
 </body>
 </html>
