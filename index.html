@@ -4,75 +4,155 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
-<title>UBO AI 정책정보센터</title>
+<title>우보 AI 정책정보센터</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#12365c}
-header{background:#12365c;color:white;padding:35px 15px;text-align:center}
-h1{font-size:27px}
-main{max-width:800px;margin:auto;padding:20px}
-input{width:100%;padding:16px;font-size:17px;border:1px solid #bbb;border-radius:10px;margin-bottom:20px}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172b42}
+header{background:#12365c;color:white;padding:30px 15px;text-align:center}
+h1{font-size:27px;margin:0 0 15px}
+header p{font-size:17px;line-height:1.7}
+main{max-width:800px;margin:auto;padding:18px}
+input{width:100%;padding:16px;font-size:18px;border:1px solid #bbc9d8;border-radius:10px;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{background:white;padding:25px 10px;text-align:center;border:0;border-radius:15px;color:#12365c;font-size:17px;cursor:pointer;box-shadow:0 3px 10px #0000000a}
-.item span{display:block;font-size:36px;margin-bottom:12px}
-section{background:white;padding:20px;margin-top:20px;border-radius:15px;line-height:1.8}
-a{color:#1769aa}
-footer{text-align:center;padding:25px;font-size:13px;line-height:1.8;color:#666}
+button{background:white;color:#12365c;border:1px solid #d5dfe9;border-radius:12px;padding:22px 8px;font-size:17px;font-weight:bold;cursor:pointer;line-height:1.6}
+button:hover,button:focus{background:#e0edff}
+.box{background:white;border-radius:12px;padding:20px;margin-top:20px;line-height:1.8;font-size:17px}
+h2{font-size:21px;color:#12365c}
+h3{font-size:18px;color:#12365c}
+a.link{display:block;background:#1764ad;color:white;text-align:center;padding:14px;margin-top:12px;border-radius:8px;text-decoration:none;font-weight:bold}
+.notice{background:#fff5db;padding:15px;border-radius:8px}
+footer{text-align:center;padding:25px 15px;font-size:13px;color:#64748b;line-height:1.8}
 </style>
 </head>
 <body>
 <header>
-<h1>🇰🇷 UBO AI 정책정보센터</h1>
-<p>놓치고 있는 정부지원금, 지금 찾아보세요.</p>
+<h1>🇰🇷 우보 AI 정책정보센터</h1>
+<p>놓치고 있는 정부지원금,<br>지금 찾아보세요.</p>
 </header>
 <main>
-<h2>나에게 맞는 지원사업</h2>
-<input id="search" placeholder="지원사업 검색" oninput="searchItems()">
-<div class="grid">
-<button class="item" onclick="showInfo(0)"><span>🏪</span>소상공인 정책자금</button>
-<button class="item" onclick="showInfo(1)"><span>💰</span>정부지원금</button>
-<button class="item" onclick="showInfo(2)"><span>♿</span>장애인기업 지원</button>
-<button class="item" onclick="showInfo(3)"><span>❤️</span>생활복지 지원</button>
-<button class="item" onclick="showInfo(4)"><span>🚀</span>창업 지원</button>
-<button class="item" onclick="showInfo(5)"><span>👴</span>중장년·노인 지원</button>
+<input id="search" placeholder="지원사업 검색" aria-label="지원사업 검색" oninput="searchPolicy()">
+<div class="grid" id="menu"></div>
+<div class="box" id="result">
+<h2>정책정보 안내</h2>
+<p>원하시는 지원사업을 선택하시면 상세 안내를 확인하실 수 있습니다.</p>
 </div>
-<section id="info">
-<h2>📢 정책정보 안내</h2>
-<p>위의 지원사업을 선택하면 관련 정보를 확인할 수 있습니다.</p>
-</section>
-<section>
-<h2>📅 2027년 정책자금</h2>
-<p>신규 공고 및 접수 일정은 공식 발표를 확인해 주세요.</p>
-<p><a href="https://www.mss.go.kr">중소벤처기업부 공식 홈페이지</a></p>
-<p><a href="https://ols.semas.or.kr">소상공인 정책자금 공식 사이트</a></p>
-</section>
+<div class="box">
+<h2>📢 2027년 정책자금</h2>
+<div class="notice">
+2027년 지원 한도, 금리 및 신청 일정은 해당 사업의 공식 공고를 확인해 주세요.
+</div>
+<a class="link" href="https://www.mss.go.kr/">중소벤처기업부</a>
+<a class="link" href="https://ols.semas.or.kr/">소상공인 정책자금</a>
+<a class="link" href="https://www.bizinfo.go.kr/">기업마당 지원사업 공고</a>
+</div>
 </main>
 <footer>
-🇰🇷 UBO AI 정책정보센터<br>
+🇰🇷 우보 AI 정책정보센터<br>
 민간 정보 서비스 · 정부기관이 아닙니다.<br>
 지원 여부는 공식 기관의 심사에 따라 결정됩니다.<br>
-Version 2.0
+현재 실시간 공고 자동 연동은 제공하지 않습니다.<br>
+Version 3.0
 </footer>
 <script>
 const data=[
-["소상공인 정책자금","일반경영안정자금, 장애인기업지원자금, 혁신성장촉진자금 등 정책자금 공고를 확인하세요.","https://ols.semas.or.kr"],
-["정부지원금","정부와 지방자치단체의 지원사업을 확인하세요.","https://www.gov.kr"],
-["장애인기업 지원","장애인기업 창업 및 경영지원 사업을 확인하세요.","https://www.debc.or.kr"],
-["생활복지 지원","기초생활보장, 차상위계층 및 생활복지 정보를 확인하세요.","https://www.bokjiro.go.kr"],
-["창업 지원","창업교육, 사업화 지원 및 창업지원 공고를 확인하세요.","https://www.k-startup.go.kr"],
-["중장년·노인 지원","기초연금, 노인복지 및 중장년 지원 정보를 확인하세요.","https://www.bokjiro.go.kr"]
+{
+name:"소상공인 정책자금",
+icon:"🏪",
+target:"소상공인 및 개인사업자",
+detail:"일반경영안정자금, 특별경영안정자금, 성장기반자금 등",
+amount:"사업별 공식 공고 확인",
+rate:"자금 종류와 신청 시점에 따라 다름",
+period:"사업별 접수 일정 확인",
+condition:"기존 대출 보유자는 잔액, 지원 횟수, 제한 조건 등을 확인해야 합니다.",
+docs:"사업자등록증, 매출 증빙자료 등 사업별 요구 서류",
+url:"https://ols.semas.or.kr/"
+},
+{
+name:"정부지원금",
+icon:"💰",
+target:"개인, 가구 및 사업자",
+detail:"정부와 지방자치단체의 각종 지원사업",
+amount:"지원사업별 상이",
+period:"사업별 신청 일정 확인",
+docs:"신분증 및 자격 증빙자료 등",
+url:"https://www.gov.kr/"
+},
+{
+name:"장애인기업 지원",
+icon:"♿",
+target:"장애인기업 및 장애인 예비창업자 등",
+detail:"장애인기업지원자금, 창업 지원, 사업화 지원 등",
+amount:"사업별 공식 공고 확인",
+rate:"정책자금 공고에 따라 결정",
+period:"사업별 접수 일정 확인",
+condition:"장애인기업 확인 및 개별 사업의 지원 요건 확인 필요",
+docs:"장애인기업 확인서, 사업자등록증 등 사업별 요구 서류",
+url:"https://www.debc.or.kr/"
+},
+{
+name:"생활복지 지원",
+icon:"🏠",
+target:"저소득층, 장애인 및 복지 지원 대상자",
+detail:"생계급여, 의료급여, 주거급여 및 각종 복지서비스",
+amount:"소득, 재산, 가구 구성 등에 따라 결정",
+period:"제도별 신청 기간 확인",
+docs:"신분증, 소득 및 재산 관련 서류 등",
+url:"https://www.bokjiro.go.kr/"
+},
+{
+name:"창업 지원",
+icon:"🚀",
+target:"예비창업자 및 창업기업",
+detail:"창업 사업화, 교육, 멘토링 및 자금 지원",
+amount:"지원사업별 상이",
+period:"공식 모집 공고 확인",
+docs:"사업계획서 및 자격 증빙자료 등",
+url:"https://www.k-startup.go.kr/"
+},
+{
+name:"중장년·노인 지원",
+icon:"👴",
+target:"중장년층 및 어르신",
+detail:"기초연금, 노인일자리, 중장년 취업 및 복지 지원",
+amount:"사업 및 개인 자격에 따라 결정",
+period:"제도별 신청 일정 확인",
+docs:"신분증 및 사업별 요구 서류",
+url:"https://www.bokjiro.go.kr/"
+}
 ];
-function showInfo(i){
-const d=data[i];
-document.getElementById("info").innerHTML="<h2>"+d[0]+"</h2><p>"+d[1]+"</p><a href='"+d[2]+"' target='_blank' rel='noopener'>공식 홈페이지 바로가기 →</a>";
-document.getElementById("info").scrollIntoView({behavior:"smooth"});
-}
-function searchItems(){
-const q=document.getElementById("search").value.trim();
-document.querySelectorAll(".item").forEach(function(a,i){
-a.style.display=data[i].join(" ").includes(q)?"":"none";
+function showMenu(items){
+const menu=document.getElementById("menu");
+menu.innerHTML="";
+items.forEach(d=>{
+const b=document.createElement("button");
+b.textContent=d.icon+" "+d.name;
+b.onclick=()=>showPolicy(d);
+menu.appendChild(b);
 });
+if(!items.length){
+menu.textContent="검색 결과가 없습니다.";
 }
+}
+function showPolicy(d){
+document.getElementById("result").innerHTML=`
+<h2>${d.icon} ${d.name}</h2>
+<h3>지원 대상</h3><p>${d.target}</p>
+<h3>지원 내용</h3><p>${d.detail}</p>
+<h3>지원 금액 및 한도</h3><p>${d.amount}</p>
+${d.rate?`<h3>금리</h3><p>${d.rate}</p>`:""}
+<h3>신청 기간</h3><p>${d.period}</p>
+${d.condition?`<h3>추가 신청 및 자격 조건</h3><p>${d.condition}</p>`:""}
+<h3>필요 서류</h3><p>${d.docs}</p>
+<h3>신청 방법</h3><p>아래 공식 홈페이지에서 해당 사업의 공고와 신청 절차를 확인하세요.</p>
+<a class="link" href="${d.url}">공식 홈페이지 바로가기</a>
+<p>※ 세부 조건은 최신 공식 공고를 기준으로 확인해야 합니다.</p>`;
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+function searchPolicy(){
+const q=document.getElementById("search").value.trim().toLowerCase();
+showMenu(data.filter(d=>Object.values(d).join(" ").toLowerCase().includes(q)));
+}
+showMenu(data);
 </script>
 </body>
 </html>
