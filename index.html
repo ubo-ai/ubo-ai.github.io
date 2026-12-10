@@ -3,19 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
 <title>UBO AI 정책정보센터</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172b4d}
-header{background:#12365c;color:white;padding:35px 20px;text-align:center}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#12365c}
+header{background:#12365c;color:white;padding:35px 15px;text-align:center}
 h1{font-size:27px}
 main{max-width:800px;margin:auto;padding:20px}
-input{width:100%;padding:16px;font-size:17px;border:1px solid #bbb;border-radius:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.item{background:white;padding:25px 10px;border-radius:12px;text-align:center;text-decoration:none;color:#12365c;box-shadow:0 2px 8px #0001}
-.item span{display:block;font-size:34px;margin-bottom:12px}
-section{background:white;padding:20px;margin-top:20px;border-radius:12px}
-footer{text-align:center;padding:25px;font-size:13px;color:#64748b}
+input{width:100%;padding:16px;font-size:17px;border:1px solid #bbb;border-radius:10px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:white;padding:25px 10px;text-align:center;border:0;border-radius:15px;color:#12365c;font-size:17px;cursor:pointer;box-shadow:0 3px 10px #0000000a}
+.item span{display:block;font-size:36px;margin-bottom:12px}
+section{background:white;padding:20px;margin-top:20px;border-radius:15px;line-height:1.8}
+a{color:#1769aa}
+footer{text-align:center;padding:25px;font-size:13px;line-height:1.8;color:#666}
 </style>
 </head>
 <body>
@@ -27,36 +29,48 @@ footer{text-align:center;padding:25px;font-size:13px;color:#64748b}
 <h2>나에게 맞는 지원사업</h2>
 <input id="search" placeholder="지원사업 검색" oninput="searchItems()">
 <div class="grid">
-<a class="item" href="https://ols.semas.or.kr"><span>🏪</span>소상공인 정책자금</a>
-<a class="item" href="https://www.bizinfo.go.kr"><span>💰</span>정부지원금</a>
-<a class="item" href="https://www.debc.or.kr"><span>♿</span>장애인기업 지원</a>
-<a class="item" href="https://www.bokjiro.go.kr"><span>❤️</span>생활복지 지원</a>
-<a class="item" href="https://www.bokjiro.go.kr"><span>👥</span>중장년·노인 지원</a>
-<a class="item" href="https://www.myhome.go.kr"><span>🏠</span>주거 지원사업</a>
+<button class="item" onclick="showInfo(0)"><span>🏪</span>소상공인 정책자금</button>
+<button class="item" onclick="showInfo(1)"><span>💰</span>정부지원금</button>
+<button class="item" onclick="showInfo(2)"><span>♿</span>장애인기업 지원</button>
+<button class="item" onclick="showInfo(3)"><span>❤️</span>생활복지 지원</button>
+<button class="item" onclick="showInfo(4)"><span>🚀</span>창업 지원</button>
+<button class="item" onclick="showInfo(5)"><span>👴</span>중장년·노인 지원</button>
 </div>
-<section>
-<h2>📢 신규 정책자금 공고</h2>
-<p>정부 공식 공고를 확인하세요.</p>
-<a href="https://www.mss.go.kr">중소벤처기업부 바로가기</a>
+<section id="info">
+<h2>📢 정책정보 안내</h2>
+<p>위의 지원사업을 선택하면 관련 정보를 확인할 수 있습니다.</p>
 </section>
 <section>
-<h2>📅 정책자금 신청 안내</h2>
-<p>장애인기업지원자금</p>
-<p>일반경영안정자금</p>
-<p>혁신성장촉진자금</p>
-<a href="https://ols.semas.or.kr">공식 신청 홈페이지</a>
+<h2>📅 2027년 정책자금</h2>
+<p>신규 공고 및 접수 일정은 공식 발표를 확인해 주세요.</p>
+<p><a href="https://www.mss.go.kr">중소벤처기업부 공식 홈페이지</a></p>
+<p><a href="https://ols.semas.or.kr">소상공인 정책자금 공식 사이트</a></p>
 </section>
 </main>
 <footer>
-UBO AI 정책정보센터<br>
+🇰🇷 UBO AI 정책정보센터<br>
 민간 정보 서비스 · 정부기관이 아닙니다.<br>
-시제품 V1.0
+지원 여부는 공식 기관의 심사에 따라 결정됩니다.<br>
+Version 2.0
 </footer>
 <script>
+const data=[
+["소상공인 정책자금","일반경영안정자금, 장애인기업지원자금, 혁신성장촉진자금 등 정책자금 공고를 확인하세요.","https://ols.semas.or.kr"],
+["정부지원금","정부와 지방자치단체의 지원사업을 확인하세요.","https://www.gov.kr"],
+["장애인기업 지원","장애인기업 창업 및 경영지원 사업을 확인하세요.","https://www.debc.or.kr"],
+["생활복지 지원","기초생활보장, 차상위계층 및 생활복지 정보를 확인하세요.","https://www.bokjiro.go.kr"],
+["창업 지원","창업교육, 사업화 지원 및 창업지원 공고를 확인하세요.","https://www.k-startup.go.kr"],
+["중장년·노인 지원","기초연금, 노인복지 및 중장년 지원 정보를 확인하세요.","https://www.bokjiro.go.kr"]
+];
+function showInfo(i){
+const d=data[i];
+document.getElementById("info").innerHTML="<h2>"+d[0]+"</h2><p>"+d[1]+"</p><a href='"+d[2]+"' target='_blank' rel='noopener'>공식 홈페이지 바로가기 →</a>";
+document.getElementById("info").scrollIntoView({behavior:"smooth"});
+}
 function searchItems(){
-let q=document.getElementById('search').value.trim();
-document.querySelectorAll('.item').forEach(function(a){
-a.style.display=a.textContent.includes(q)?'':'none';
+const q=document.getElementById("search").value.trim();
+document.querySelectorAll(".item").forEach(function(a,i){
+a.style.display=data[i].join(" ").includes(q)?"":"none";
 });
 }
 </script>
