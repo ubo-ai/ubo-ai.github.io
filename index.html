@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBO AI 정책정보센터</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172b4d}
+header{background:#12365c;color:white;padding:35px 20px;text-align:center}
+h1{font-size:27px}
+main{max-width:800px;margin:auto;padding:20px}
+input{width:100%;padding:16px;font-size:17px;border:1px solid #bbb;border-radius:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.item{background:white;padding:25px 10px;border-radius:12px;text-align:center;text-decoration:none;color:#12365c;box-shadow:0 2px 8px #0001}
+.item span{display:block;font-size:34px;margin-bottom:12px}
+section{background:white;padding:20px;margin-top:20px;border-radius:12px}
+footer{text-align:center;padding:25px;font-size:13px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>🇰🇷 UBO AI 정책정보센터</h1>
+<p>놓치고 있는 정부지원금, 지금 찾아보세요.</p>
+</header>
+<main>
+<h2>나에게 맞는 지원사업</h2>
+<input id="search" placeholder="지원사업 검색" oninput="searchItems()">
+<div class="grid">
+<a class="item" href="https://ols.semas.or.kr"><span>🏪</span>소상공인 정책자금</a>
+<a class="item" href="https://www.bizinfo.go.kr"><span>💰</span>정부지원금</a>
+<a class="item" href="https://www.debc.or.kr"><span>♿</span>장애인기업 지원</a>
+<a class="item" href="https://www.bokjiro.go.kr"><span>❤️</span>생활복지 지원</a>
+<a class="item" href="https://www.bokjiro.go.kr"><span>👥</span>중장년·노인 지원</a>
+<a class="item" href="https://www.myhome.go.kr"><span>🏠</span>주거 지원사업</a>
+</div>
+<section>
+<h2>📢 신규 정책자금 공고</h2>
+<p>정부 공식 공고를 확인하세요.</p>
+<a href="https://www.mss.go.kr">중소벤처기업부 바로가기</a>
+</section>
+<section>
+<h2>📅 정책자금 신청 안내</h2>
+<p>장애인기업지원자금</p>
+<p>일반경영안정자금</p>
+<p>혁신성장촉진자금</p>
+<a href="https://ols.semas.or.kr">공식 신청 홈페이지</a>
+</section>
+</main>
+<footer>
+UBO AI 정책정보센터<br>
+민간 정보 서비스 · 정부기관이 아닙니다.<br>
+시제품 V1.0
+</footer>
+<script>
+function searchItems(){
+let q=document.getElementById('search').value.trim();
+document.querySelectorAll('.item').forEach(function(a){
+a.style.display=a.textContent.includes(q)?'':'none';
+});
+}
+</script>
+</body>
+</html>
